@@ -53,6 +53,24 @@ func NewSprite(img *ebiten.Image, frames []*image.Rectangle) *Sprite {
 	}
 }
 
+// NewSprite returns a new sprite.
+func NewSprite2(subImages []*ebiten.Image) *Sprite {
+	size := SpriteSize{0, 0}
+	sizeF := SpriteSizeF{0, 0}
+	if len(subImages) > 0 {
+		size = SpriteSize{subImages[0].Bounds().Dx(), subImages[0].Bounds().Dy()}
+		sizeF = SpriteSizeF{float64(subImages[0].Bounds().Dx()), float64(subImages[0].Bounds().Dy())}
+	}
+	return &Sprite{
+		subImages: subImages,
+		length:    len(subImages),
+		size:      size,
+		sizeF:     sizeF,
+		op:        &ebiten.DrawImageOptions{},
+		shaderOp:  &ebiten.DrawRectShaderOptions{},
+	}
+}
+
 // Size returns the size of the sprite.
 func (spr *Sprite) Size() (int, int) {
 	return spr.size.W, spr.size.H
